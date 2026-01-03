@@ -2,6 +2,7 @@ import "./globals.css";
 import { Albert_Sans, Montserrat_Alternates } from "next/font/google";
 import type { RootLayoutPros } from "./types";
 import Navbar from "./components/Navbar";
+import { Providers } from "./providers";
 
 const albertSans = Albert_Sans({
   subsets: ["latin"],
@@ -21,8 +22,10 @@ export default function RootLayout({ children }: RootLayoutPros) {
       <body
         className={`${albertSans.className} ${montserratAlternates.variable}`}
       >
-        <Navbar />
-        {children}
+        <Providers>
+          <Navbar />
+          {children}
+        </Providers>
       </body>
     </html>
   );

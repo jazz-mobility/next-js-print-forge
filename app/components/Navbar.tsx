@@ -4,6 +4,7 @@ import PFLogo from "@/public/printforge-logo.svg";
 import PFLogoIcon from "@/public/printforge-logo-icon.svg";
 import Link from "next/link";
 import NavLink from "./NavLink";
+import ThemeToggle from "./ThemeToggle";
 import { usePathname } from "next/navigation";
 
 export default function Navbar() {
@@ -35,6 +36,9 @@ export default function Navbar() {
           <NavLink href="/about" isActive={pathname === "/about"}>
             About
           </NavLink>
+          <li>
+            <ThemeToggle />
+          </li>
         </ul>
       </nav>
     </header>
