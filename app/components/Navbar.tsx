@@ -10,7 +10,7 @@ import { usePathname } from "next/navigation";
 export default function Navbar() {
   const pathname = usePathname();
   return (
-    <header className="w-full bg-white">
+    <header className="w-full bg-surface theme-transition border-b border-border">
       <nav className="flex justify-between px-6 py-4">
         <Link href="/">
           <div className="relative">

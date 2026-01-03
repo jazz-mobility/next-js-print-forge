@@ -2,14 +2,17 @@
 module.exports = {
   content: ["./app/**/*.{js,ts,jsx,tsx}"],
   theme: {
-    extend: {},
-  },
-  plugins: [],
-  theme: {
     extend: {
       colors: {
-        "orange-accent": "#F77D36",
+        bg: 'var(--color-bg)',
+        surface: 'var(--color-surface)',
+        text: 'var(--color-text)',
+        muted: 'var(--color-muted)',
+        border: 'var(--color-border)',
+        accent: 'var(--color-accent)',
+        'orange-accent': '#F77D36',
       },
     },
   },
+  plugins: [],
 };

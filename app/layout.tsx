@@ -22,6 +22,12 @@ export default function RootLayout({ children }: RootLayoutPros) {
       <body
         className={`${albertSans.className} ${montserratAlternates.variable}`}
       >
+        {/* SSR-safe theme initializer: set theme class before React hydrates to avoid FOUC */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'){document.documentElement.classList.add('theme-dark');}else if(!t){if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.classList.add('theme-dark');}}}catch(e){} })();`,
+          }}
+        />
         <Providers>
           <Navbar />
           {children}
